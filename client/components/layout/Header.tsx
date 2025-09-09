@@ -62,12 +62,10 @@ export function Header() {
               <CartCountBadge />
               <span className="sr-only">Cart</span>
             </Link>
-            <Button variant="ghost" asChild>
-              <Link to="/explore" onClick={() => track("CTA", { label: "Sign in", location: "header" })}>Sign in</Link>
-            </Button>
             <Button asChild>
               <Link to="/deals" onClick={() => track("CTA", { label: "Find a Cruise", location: "header" })}>Find a Cruise</Link>
             </Button>
+            <SubscribeDialog />
           </div>
 
           <div className="md:hidden flex items-center gap-2">
