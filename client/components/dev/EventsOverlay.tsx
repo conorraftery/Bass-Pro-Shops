@@ -54,16 +54,20 @@ export default function EventsOverlay() {
       setRows((prev) => {
         if (kind === "identify") {
           const idx = prev.findIndex((r) => r.kind === "identify");
-          if (idx >= 0 && prev[idx].name === name) {
+          if (idx >= 0) {
             const updated = [...prev];
             const prevTraits = (updated[idx].payload?.traits ?? {}) as Record<string, any>;
+            const keepName = updated[idx].name; // do not flip anonymous->userId on traits-only
             updated[idx] = {
-              ...updated[idx],
+              id: updated[idx].id,
               ts: detail.ts,
-              payload: { userId: name, traits: { ...prevTraits, ...(detail.traits || {}) }, isAnonymous: detail.isAnonymous },
+              kind: "identify",
+              name: detail.traitsOnly ? keepName : name,
+              payload: { userId: detail.traitsOnly ? keepName : name, traits: { ...prevTraits, ...(detail.traits || {}) }, isAnonymous: detail.isAnonymous },
             } as Row;
             return updated;
           }
+          // if no identity exists yet, create one
         }
         const next: Row[] = [
           {
