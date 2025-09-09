@@ -13,6 +13,16 @@ const navItems = [
   { to: "/explore", label: "Explore" },
 ];
 
+function CartCountBadge(){
+  const { totalItems } = useCart();
+  if (!totalItems) return null;
+  return (
+    <span className="absolute -right-2 -top-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary text-primary-foreground text-[10px] px-1">
+      {totalItems}
+    </span>
+  );
+}
+
 export function Header() {
   const [open, setOpen] = useState(false);
 
