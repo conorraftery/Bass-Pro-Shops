@@ -145,7 +145,7 @@ function DealCard({ deal, section = "deals" }: { deal: { title: string; desc: st
   };
 
   const openDeal = () => {
-    track("Card Click", { type: "deal", id, title: deal.title, price: priceNumber, nights: deal.nights, section });
+    track("Deal Click", { type: "deal", id, title: deal.title, price: priceNumber, nights: deal.nights, section });
     navigate(`/deals?deal=${encodeURIComponent(id)}`);
   };
 
