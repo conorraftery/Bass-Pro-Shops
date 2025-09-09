@@ -2,7 +2,7 @@ declare global { interface Window { analytics: any; __voyageAnalyticsPatched?: b
 
 export type VoyageEvent =
   | { kind: "track"; event: string; properties?: Record<string, any> | undefined }
-  | { kind: "identify"; userId: string; traits?: Record<string, any> | undefined };
+  | { kind: "identify"; userId: string; traits?: Record<string, any> | undefined; isAnonymous?: boolean };
 
 function dispatch(evt: VoyageEvent) {
   try {
