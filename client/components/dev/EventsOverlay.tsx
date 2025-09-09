@@ -52,13 +52,26 @@ export default function EventsOverlay() {
       const kind = detail.kind as "track" | "identify";
       const name = kind === "track" ? detail.event : detail.userId;
       setRows((prev) => {
+        if (kind === "identify") {
+          const idx = prev.findIndex((r) => r.kind === "identify");
+          if (idx >= 0 && prev[idx].name === name) {
+            const updated = [...prev];
+            const prevTraits = (updated[idx].payload?.traits ?? {}) as Record<string, any>;
+            updated[idx] = {
+              ...updated[idx],
+              ts: detail.ts,
+              payload: { userId: name, traits: { ...prevTraits, ...(detail.traits || {}) }, isAnonymous: detail.isAnonymous },
+            } as Row;
+            return updated;
+          }
+        }
         const next: Row[] = [
           {
             id: `${detail.ts}-${prev.length}`,
             ts: detail.ts,
             kind,
             name,
-            payload: kind === "track" ? { event: detail.event, properties: detail.properties } : { userId: detail.userId, traits: detail.traits },
+            payload: kind === "track" ? { event: detail.event, properties: detail.properties } : { userId: detail.userId, traits: detail.traits, isAnonymous: detail.isAnonymous },
           },
           ...prev,
         ].slice(0, MAX_ROWS);
@@ -151,7 +164,7 @@ export default function EventsOverlay() {
               tracks.map((r) => (
                 <div key={r.id} className="rounded border p-2">
                   <button className="flex w-full items-center justify-between" onClick={() => setExpanded((e) => ({ ...e, [r.id]: !e[r.id] }))} aria-expanded={!!expanded[r.id]}>
-                    <div className="font-semibold text-left truncate">{r.payload?.isAnonymous ? `anonymousId: ${r.name}` : `userId: ${r.name}`}</div>
+                    <div className="font-semibold text-left truncate">{r.name}</div>
                     <div className="text-[10px] text-muted-foreground">{new Date(r.ts).toLocaleTimeString()}</div>
                   </button>
                   {expanded[r.id] ? (
@@ -173,7 +186,7 @@ export default function EventsOverlay() {
               Object.entries(latestTraits).map(([k, v]) => (
                 <div key={k} className="rounded border p-2">
                   <button className="flex w-full items-center justify-between" onClick={() => setExpandedTrait((e) => ({ ...e, [k]: !e[k] }))} aria-expanded={!!expandedTrait[k]}>
-                    <div className="font-semibold text-left truncate">{k}</div>
+                    <div className={`font-semibold text-left ${expandedTrait[k] ? "" : "truncate"}`}>{k}</div>
                     <div className="text-[10px] text-muted-foreground">{typeof v}</div>
                   </button>
                   {expandedTrait[k] ? (
