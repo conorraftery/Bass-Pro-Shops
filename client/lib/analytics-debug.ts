@@ -32,7 +32,7 @@ export function instrumentAnalytics() {
         a.identify = function (...args: any[]) {
           try {
             const [userId, traits] = args as [string, any];
-            dispatch({ kind: "identify", userId: String(userId), traits });
+            dispatch({ kind: "identify", userId: String(userId), traits, isAnonymous: false });
           } catch {}
           return origIdentify(...args);
         };
@@ -51,8 +51,9 @@ export function instrumentAnalytics() {
       const last = (() => { try { return sessionStorage.getItem("voyage_last_subscribed_session"); } catch { return null; } })();
       const subscribedThisLoad = !!sid && last === sid;
       const chosen = subscribedThisLoad ? (id || anon || "anonymous") : (anon || "anonymous");
+      const isAnonymous = chosen === anon || !subscribedThisLoad;
       if (chosen && !anyWin.__voyageInitialIdentityEmitted) {
-        dispatch({ kind: "identify", userId: String(chosen), traits: subscribedThisLoad ? traits : undefined });
+        dispatch({ kind: "identify", userId: String(chosen), traits: subscribedThisLoad ? traits : undefined, isAnonymous });
         anyWin.__voyageInitialIdentityEmitted = true;
       }
     };
