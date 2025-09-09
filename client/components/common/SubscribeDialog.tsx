@@ -46,7 +46,10 @@ export default function SubscribeDialog() {
     } catch {}
     identify(email, { email, destinations: selected });
     track("Newsletter Subscribed", { email, destinations: selected });
-    try { sessionStorage.setItem("voyage_subscribed_session", "1"); } catch {}
+    try {
+      const sid = sessionStorage.getItem("voyage_session_id") || "";
+      sessionStorage.setItem("voyage_last_subscribed_session", sid);
+    } catch {}
     try { window.dispatchEvent(new Event("voyage:subscribed")); } catch {}
     setOpen(false);
   };
