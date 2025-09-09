@@ -17,6 +17,7 @@ export default function EventsOverlay() {
   const [rows, setRows] = useState<Row[]>([]);
   const [showTrack, setShowTrack] = useState(true);
   const [showIdentify, setShowIdentify] = useState(true);
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const panelRef = useRef<HTMLDivElement>(null);
 
   // Enable on hotkey Ctrl+J and from ?debug=events or session flag
@@ -88,14 +89,20 @@ export default function EventsOverlay() {
         ) : (
           filtered.map((r) => (
             <div key={r.id} className="rounded border p-2">
-              <div className="flex items-center justify-between">
-                <div className="font-semibold">
+              <button
+                className="flex w-full items-center justify-between"
+                onClick={() => setExpanded((e) => ({ ...e, [r.id]: !e[r.id] }))}
+                aria-expanded={!!expanded[r.id]}
+              >
+                <div className="font-semibold text-left">
                   <span className="mr-2 inline-block rounded bg-muted px-1 py-0.5 text-[10px] uppercase">{r.kind}</span>
                   {r.name}
                 </div>
                 <div className="text-[10px] text-muted-foreground">{new Date(r.ts).toLocaleTimeString()}</div>
-              </div>
-              <pre className="mt-1 overflow-auto whitespace-pre-wrap break-words text-[11px]">{JSON.stringify(r.payload, null, 2)}</pre>
+              </button>
+              {expanded[r.id] ? (
+                <pre className="mt-1 overflow-auto whitespace-pre-wrap break-words text-[11px]">{JSON.stringify(r.payload, null, 2)}</pre>
+              ) : null}
             </div>
           ))
         )}
