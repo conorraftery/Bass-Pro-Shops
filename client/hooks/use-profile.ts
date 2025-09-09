@@ -18,7 +18,18 @@ export function useProfileDestinations() {
   const [data, setData] = useState<string[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const userId = getUserId();
+  const [userId, setUserId] = useState<string | null>(getUserId());
+
+  // React to subscribe events/storage changes to update userId immediately
+  useEffect(() => {
+    const onChange = () => setUserId(getUserId());
+    window.addEventListener("voyage:subscribed" as any, onChange);
+    window.addEventListener("storage", onChange);
+    return () => {
+      window.removeEventListener("voyage:subscribed" as any, onChange);
+      window.removeEventListener("storage", onChange);
+    };
+  }, []);
 
   useEffect(() => {
     let active = true;
