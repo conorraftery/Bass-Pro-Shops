@@ -44,7 +44,7 @@ export default function EventsOverlay() {
     return () => window.clearInterval(id);
   }, []);
 
-  // Listen to dispatched analytics events
+  // Listen to dispatched analytics events (attach first), then instrument and seed identity
   useEffect(() => {
     const onEvt = (e: Event) => {
       const detail: any = (e as CustomEvent).detail;
@@ -66,7 +66,28 @@ export default function EventsOverlay() {
       });
     };
     window.addEventListener("voyage:analytics" as any, onEvt as any);
-    return () => window.removeEventListener("voyage:analytics" as any, onEvt as any);
+
+    // After listener is attached, instrument and seed a row from current user
+    instrumentAnalytics();
+    const poll = window.setInterval(instrumentAnalytics, 300);
+    try {
+      const a: any = (window as any).analytics;
+      const user = a?.user?.();
+      const firstId = user?.id?.() || user?.anonymousId?.();
+      const traits = user?.traits?.();
+      if (firstId) {
+        const ts = Date.now();
+        setRows((prev) => [
+          { id: `${ts}-seed`, ts, kind: "identify", name: String(firstId), payload: { userId: String(firstId), traits } },
+          ...prev,
+        ].slice(0, MAX_ROWS));
+      }
+    } catch {}
+
+    return () => {
+      window.removeEventListener("voyage:analytics" as any, onEvt as any);
+      window.clearInterval(poll);
+    };
   }, []);
 
   const identities = useMemo(() => rows.filter((r) => r.kind === "identify"), [rows]);
