@@ -1,62 +1,208 @@
-import { DemoResponse } from "@shared/api";
-import { useEffect, useState } from "react";
+import SearchBar from "@/components/common/SearchBar";
 
 export default function Index() {
-  const [exampleFromServer, setExampleFromServer] = useState("");
-  // Fetch users on component mount
-  useEffect(() => {
-    fetchDemo();
-  }, []);
-
-  // Example of how to fetch data from the server (if needed)
-  const fetchDemo = async () => {
-    try {
-      const response = await fetch("/api/demo");
-      const data = (await response.json()) as DemoResponse;
-      setExampleFromServer(data.message);
-    } catch (error) {
-      console.error("Error fetching hello:", error);
-    }
-  };
-
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200">
-      <div className="text-center">
-        {/* TODO: FUSION_GENERATION_APP_PLACEHOLDER replace everything here with the actual app! */}
-        <h1 className="text-2xl font-semibold text-slate-800 flex items-center justify-center gap-3">
-          <svg
-            className="animate-spin h-8 w-8 text-slate-400"
-            viewBox="0 0 50 50"
-          >
-            <circle
-              className="opacity-30"
-              cx="25"
-              cy="25"
-              r="20"
-              stroke="currentColor"
-              strokeWidth="5"
-              fill="none"
-            />
-            <circle
-              className="text-slate-600"
-              cx="25"
-              cy="25"
-              r="20"
-              stroke="currentColor"
-              strokeWidth="5"
-              fill="none"
-              strokeDasharray="100"
-              strokeDashoffset="75"
-            />
-          </svg>
-          Generating your app...
-        </h1>
-        <p className="mt-4 text-slate-600 max-w-md">
-          Watch the chat on the left for updates that might need your attention
-          to finish generating
-        </p>
-        <p className="mt-4 hidden max-w-md">{exampleFromServer}</p>
-      </div>
+    <div>
+      {/* Hero */}
+      <section className="relative">
+        <div className="absolute inset-0">
+          <img
+            src="https://images.unsplash.com/photo-1518684079-3c830dcef090?q=80&w=2940&auto=format&fit=crop"
+            alt="Tropical island and cruise ship"
+            className="h-[75vh] w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-black/50" />
+        </div>
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-28 pb-16 md:pb-24">
+          <div className="max-w-3xl text-white">
+            <p className="text-sm font-semibold uppercase tracking-widest text-white/90">Limited-time offer</p>
+            <h1 className="mt-3 text-4xl md:text-6xl font-extrabold leading-tight">
+              Discover Your Ocean Escape
+            </h1>
+            <p className="mt-4 text-lg md:text-xl text-white/90 max-w-2xl">
+              Flexible, freestyle cruising. Award-winning ships. Sail to over 450 destinations worldwide.
+            </p>
+          </div>
+          <div className="mt-8 max-w-4xl">
+            <SearchBar />
+          </div>
+        </div>
+      </section>
+
+      {/* Deals */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+        <div className="flex items-end justify-between">
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Top Cruise Deals</h2>
+          <a href="/deals" className="text-sm font-medium text-primary hover:underline">View all deals</a>
+        </div>
+        <div className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-6">
+          {deals.map((deal) => (
+            <article key={deal.title} className="group overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+              <div className="relative">
+                <img src={deal.image} alt="" className="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                <div className="absolute bottom-2 left-2 rounded-md bg-white/90 px-2 py-1 text-xs font-semibold">{deal.badge}</div>
+              </div>
+              <div className="p-4">
+                <h3 className="text-lg font-semibold leading-snug">{deal.title}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{deal.desc}</p>
+                <div className="mt-3 text-sm">
+                  <span className="font-semibold text-primary">From {deal.price}</span>
+                  <span className="text-muted-foreground"> • {deal.nights} nights</span>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Destinations */}
+      <section className="bg-muted/30">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Sail To Iconic Destinations</h2>
+          <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+            {destinations.map((d) => (
+              <a href="/destinations" key={d.name} className="group relative overflow-hidden rounded-xl">
+                <img src={d.image} alt={d.name} className="h-40 md:h-56 w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors" />
+                <div className="absolute inset-x-0 bottom-0 p-3 md:p-4 text-white">
+                  <p className="text-sm md:text-base font-semibold drop-shadow">{d.name}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Perks */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+        <div className="grid md:grid-cols-3 gap-6">
+          {perks.map((p) => (
+            <div key={p.title} className="rounded-xl border border-border bg-card p-6 shadow-sm">
+              <p className="text-sm font-semibold text-primary">{p.kicker}</p>
+              <h3 className="mt-2 text-xl font-semibold">{p.title}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{p.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA banner */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 -z-10">
+          <img src="https://images.unsplash.com/photo-1510151415696-4c2f0be9d8bf?q=80&w=2940&auto=format&fit=crop" alt="Ocean sunset" className="h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-primary/80 mix-blend-multiply" />
+        </div>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 text-primary-foreground">
+          <div className="max-w-3xl">
+            <h3 className="text-2xl md:text-3xl font-bold">Ready to Sail?</h3>
+            <p className="mt-2 text-white/90">Lock in limited-time offers and explore our most popular sailings. Sunshine and savings await.</p>
+            <div className="mt-5">
+              <a href="/deals" className="inline-flex items-center rounded-md bg-white px-5 py-3 text-sm font-semibold text-primary shadow-sm hover:bg-white/90">See Cruise Deals</a>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
+
+const deals = [
+  {
+    title: "Caribbean Getaway from Miami",
+    desc: "Bahamas, St. Thomas & Tortola",
+    nights: 7,
+    price: "$499",
+    badge: "35% Off + Free at Sea",
+    image:
+      "https://images.unsplash.com/photo-1560264280-88b68371db39?q=80&w=2070&auto=format&fit=crop",
+  },
+  {
+    title: "Explore the Mediterranean",
+    desc: "Barcelona to Rome",
+    nights: 9,
+    price: "$749",
+    badge: "Best Seller",
+    image:
+      "https://images.unsplash.com/photo-1510743603667-89c3d6f8b2c0?q=80&w=2190&auto=format&fit=crop",
+  },
+  {
+    title: "Alaska Glacier Adventure",
+    desc: "Seattle Roundtrip",
+    nights: 7,
+    price: "$699",
+    badge: "Kids Sail Free",
+    image:
+      "https://images.unsplash.com/photo-1513941452679-7b1cd71a52eb?q=80&w=2574&auto=format&fit=crop",
+  },
+  {
+    title: "Greek Isles Discovery",
+    desc: "Santorini, Mykonos & Crete",
+    nights: 10,
+    price: "$1,099",
+    badge: "Limited Time",
+    image:
+      "https://images.unsplash.com/photo-1514890547357-a9ee288728e0?q=80&w=2532&auto=format&fit=crop",
+  },
+];
+
+const destinations = [
+  {
+    name: "Caribbean",
+    image:
+      "https://images.unsplash.com/photo-1490496160150-d6594fc1cabe?q=80&w=2574&auto=format&fit=crop",
+  },
+  {
+    name: "Alaska",
+    image:
+      "https://images.unsplash.com/photo-1508265557953-71b13cb4856f?q=80&w=2832&auto=format&fit=crop",
+  },
+  {
+    name: "Mediterranean",
+    image:
+      "https://images.unsplash.com/photo-1526804507-25e8e2ee632e?q=80&w=2832&auto=format&fit=crop",
+  },
+  {
+    name: "Hawaii",
+    image:
+      "https://images.unsplash.com/photo-1542259009477-d625272157b7?q=80&w=2570&auto=format&fit=crop",
+  },
+  {
+    name: "Northern Europe",
+    image:
+      "https://images.unsplash.com/photo-1469796466635-455ede028aca?q=80&w=2574&auto=format&fit=crop",
+  },
+  {
+    name: "Asia",
+    image:
+      "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?q=80&w=2574&auto=format&fit=crop",
+  },
+  {
+    name: "Greek Isles",
+    image:
+      "https://images.unsplash.com/photo-1529678407585-35f2cb232c54?q=80&w=2574&auto=format&fit=crop",
+  },
+  {
+    name: "Australia",
+    image:
+      "https://images.unsplash.com/photo-1516146544193-1f3b17b48544?q=80&w=2832&auto=format&fit=crop",
+  },
+];
+
+const perks = [
+  {
+    kicker: "Free at Sea",
+    title: "Choose up to 5 free offers",
+    desc: "From open bar and specialty dining to excursion credits and Wi‑Fi, enjoy more included value on every sailing.",
+  },
+  {
+    kicker: "Flexibility",
+    title: "No fixed dining times",
+    desc: "Dine when and where you want with no formal dress codes and a variety of cuisines from around the world.",
+  },
+  {
+    kicker: "Award‑winning fleet",
+    title: "Modern ships designed for fun",
+    desc: "From top‑deck racing and waterparks to Broadway shows and spa retreats, there’s something for everyone.",
+  },
+];
