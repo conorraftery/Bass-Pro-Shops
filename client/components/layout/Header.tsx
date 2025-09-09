@@ -5,6 +5,7 @@ import { Menu, X, ShoppingCart } from "lucide-react";
 import { track } from "@/lib/analytics";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/hooks/use-cart";
+import SubscribeDialog from "@/components/common/SubscribeDialog";
 
 const navItems = [
   { to: "/destinations", label: "Destinations" },
