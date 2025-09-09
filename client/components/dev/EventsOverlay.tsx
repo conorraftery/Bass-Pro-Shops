@@ -80,7 +80,7 @@ export default function EventsOverlay() {
   if (!open) return null;
 
   return (
-    <div ref={panelRef} className="fixed bottom-4 right-4 z-[1000] w-[min(960px,calc(100vw-2rem))] rounded-lg border bg-white/95 p-3 text-xs shadow-xl backdrop-blur-md dark:bg-background/95">
+    <div ref={panelRef} className="fixed bottom-4 right-4 z-[1000] w-[min(543px,calc(100vw-2rem))] rounded-lg border bg-white/95 p-3 text-xs shadow-xl backdrop-blur-md dark:bg-background/95">
       <div className="mb-2 flex items-center justify-between gap-2">
         <div className="font-semibold">Events (live)</div>
         <div className="flex items-center gap-2">
