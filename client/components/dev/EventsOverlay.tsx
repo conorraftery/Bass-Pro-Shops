@@ -80,10 +80,11 @@ export default function EventsOverlay() {
       const subscribedThisLoad = !!sid && last === sid;
       const firstId = subscribedThisLoad ? (id || anon) : (anon || null);
       const traits = subscribedThisLoad ? user?.traits?.() : undefined;
+      const isAnonymous = !subscribedThisLoad || (!!anon && firstId === anon);
       if (firstId) {
         const ts = Date.now();
         setRows((prev) => [
-          { id: `${ts}-seed`, ts, kind: "identify", name: String(firstId), payload: { userId: String(firstId), traits } },
+          { id: `${ts}-seed`, ts, kind: "identify", name: String(firstId), payload: { userId: String(firstId), traits, isAnonymous } },
           ...prev,
         ].slice(0, MAX_ROWS));
       }
