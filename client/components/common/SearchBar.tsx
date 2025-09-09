@@ -43,6 +43,12 @@ export default function SearchBar() {
       duration: form.duration,
       guests: String(form.guests),
     });
+    track("Search Submitted", {
+      destination: form.destination,
+      month: form.month,
+      duration: form.duration,
+      guests: form.guests,
+    });
     navigate(`/search?${params.toString()}`);
   };
 
