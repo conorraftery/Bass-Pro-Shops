@@ -39,8 +39,14 @@ export function instrumentAnalytics() {
             } else {
               traits = args[0];
             }
-            const isAnonymous = !userId;
-            dispatch({ kind: "identify", userId: userId || "anonymous", traits, isAnonymous });
+            if (!userId) {
+              const user = a.user?.();
+              const id = user?.id?.();
+              const anon = user?.anonymousId?.();
+              userId = String(id || anon || "anonymous");
+            }
+            const isAnonymous = !(a.user?.()?.id?.());
+            dispatch({ kind: "identify", userId, traits, isAnonymous });
           } catch {}
           return origIdentify(...args);
         };
