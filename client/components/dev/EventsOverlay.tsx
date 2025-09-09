@@ -83,10 +83,8 @@ export default function EventsOverlay() {
       const isAnonymous = !subscribedThisLoad || (!!anon && firstId === anon);
       if (firstId) {
         const ts = Date.now();
-        setRows((prev) => [
-          { id: `${ts}-seed`, ts, kind: "identify", name: String(firstId), payload: { userId: String(firstId), traits, isAnonymous } },
-          ...prev,
-        ].slice(0, MAX_ROWS));
+        const seed: Row = { id: `${ts}-seed`, ts, kind: "identify", name: String(firstId), payload: { userId: String(firstId), traits, isAnonymous } };
+        setRows((prev) => [seed, ...prev].slice(0, MAX_ROWS));
       }
     } catch {}
 
