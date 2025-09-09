@@ -136,7 +136,7 @@ const deals = [
     price: "$699",
     badge: "Kids Sail Free",
     image:
-      "https://images.pexels.com/photos/2901537/pexels-photo-2901537.jpeg?auto=compress&cs=tinysrgb&w=2400",
+      "https://images.pexels.com/photos/417142/pexels-photo-417142.jpeg?auto=compress&cs=tinysrgb&w=2400",
   },
   {
     title: "Greek Isles Discovery",
@@ -145,7 +145,7 @@ const deals = [
     price: "$1,099",
     badge: "Limited Time",
     image:
-      "https://images.unsplash.com/photo-1514890547357-a9ee288728e0?q=80&w=2532&auto=format&fit=crop",
+      "https://images.pexels.com/photos/12848182/pexels-photo-12848182.jpeg?auto=compress&cs=tinysrgb&w=2400",
   },
 ];
 
@@ -158,7 +158,7 @@ const destinations = [
   {
     name: "Alaska",
     image:
-      "https://images.pexels.com/photos/572897/pexels-photo-572897.jpeg?auto=compress&cs=tinysrgb&w=2400",
+      "https://images.pexels.com/photos/417142/pexels-photo-417142.jpeg?auto=compress&cs=tinysrgb&w=2400",
   },
   {
     name: "Mediterranean",
@@ -183,7 +183,7 @@ const destinations = [
   {
     name: "Greek Isles",
     image:
-      "https://images.pexels.com/photos/1797121/pexels-photo-1797121.jpeg?auto=compress&cs=tinysrgb&w=2400",
+      "https://images.pexels.com/photos/12848182/pexels-photo-12848182.jpeg?auto=compress&cs=tinysrgb&w=2400",
   },
   {
     name: "Australia",
