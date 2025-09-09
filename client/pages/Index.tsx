@@ -3,6 +3,7 @@ import { track } from "@/lib/analytics";
 import SafeImage from "@/components/common/SafeImage";
 
 import { useCart } from "@/hooks/use-cart";
+import { useProfileDestinations, matchDealsByDestinations } from "@/hooks/use-profile";
 
 export default function Index() {
   return (
