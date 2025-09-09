@@ -46,6 +46,7 @@ export default function SubscribeDialog() {
     } catch {}
     identify(email, { email, destinations: selected });
     track("Newsletter Subscribed", { email, destinations: selected });
+    try { sessionStorage.setItem("voyage_subscribed_session", "1"); } catch {}
     setOpen(false);
   };
 
