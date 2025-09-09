@@ -1,5 +1,5 @@
 import SearchBar from "@/components/common/SearchBar";
-import { track } from "@/lib/analytics";
+import { track, identify } from "@/lib/analytics";
 import SafeImage from "@/components/common/SafeImage";
 
 import { useCart } from "@/hooks/use-cart";
@@ -59,7 +59,27 @@ export default function Index() {
           <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Sail To Iconic Destinations</h2>
           <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             {destinations.map((d) => (
-              <button type="button" key={d.name} className="group relative overflow-hidden rounded-xl" onClick={() => track("Destination Click", { type: "destination", name: d.name, slug: slugify(d.name) })}>
+              <button
+                type="button"
+                key={d.name}
+                className="group relative overflow-hidden rounded-xl"
+                onClick={() => {
+                  track("Destination Click", { type: "destination", name: d.name, slug: slugify(d.name) });
+                  try {
+                    const KEY = "voyage_destination_counts";
+                    const raw = sessionStorage.getItem(KEY);
+                    const counts: Record<string, number> = raw ? JSON.parse(raw) : {};
+                    counts[d.name] = (counts[d.name] || 0) + 1;
+                    sessionStorage.setItem(KEY, JSON.stringify(counts));
+                    let most = d.name;
+                    let max = -1;
+                    for (const [name, c] of Object.entries(counts)) {
+                      if (c > max) { max = c; most = name; }
+                    }
+                    identify({ most_frequent_destination_viewed: most });
+                  } catch {}
+                }}
+              >
                 <SafeImage src={d.image} alt={d.name} className="h-40 md:h-56 w-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" />
                 <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors" />
                 <div className="absolute inset-x-0 bottom-0 p-3 md:p-4 text-white">
