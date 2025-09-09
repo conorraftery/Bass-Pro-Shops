@@ -2,7 +2,7 @@ declare global { interface Window { analytics: any; __voyageAnalyticsPatched?: b
 
 export type VoyageEvent =
   | { kind: "track"; event: string; properties?: Record<string, any> | undefined }
-  | { kind: "identify"; userId: string; traits?: Record<string, any> | undefined; isAnonymous?: boolean };
+  | { kind: "identify"; userId: string; traits?: Record<string, any> | undefined; isAnonymous?: boolean; traitsOnly?: boolean };
 
 function dispatch(evt: VoyageEvent) {
   try {
@@ -33,20 +33,23 @@ export function instrumentAnalytics() {
           try {
             let userId: string | undefined;
             let traits: any;
-            if (typeof args[0] === "string" || typeof args[0] === "number") {
+            const traitsOnly = !(typeof args[0] === "string" || typeof args[0] === "number");
+            if (!traitsOnly) {
               userId = String(args[0]);
               traits = args[1];
             } else {
               traits = args[0];
             }
-            if (!userId) {
-              const user = a.user?.();
-              const id = user?.id?.();
-              const anon = user?.anonymousId?.();
-              userId = String(id || anon || "anonymous");
+            const user = a.user?.();
+            const anon = user?.anonymousId?.();
+            const currentId = user?.id?.();
+            if (traitsOnly) {
+              userId = String(anon || "anonymous");
+            } else if (!userId) {
+              userId = String(currentId || anon || "anonymous");
             }
-            const isAnonymous = !(a.user?.()?.id?.());
-            dispatch({ kind: "identify", userId, traits, isAnonymous });
+            const isAnonymous = traitsOnly ? true : !currentId;
+            dispatch({ kind: "identify", userId, traits, isAnonymous, traitsOnly });
           } catch {}
           return origIdentify(...args);
         };
