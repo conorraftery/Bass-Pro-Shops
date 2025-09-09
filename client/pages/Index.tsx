@@ -59,13 +59,13 @@ export default function Index() {
           <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Sail To Iconic Destinations</h2>
           <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             {destinations.map((d) => (
-              <Link to={`/destinations?name=${encodeURIComponent(d.name)}`} key={d.name} className="group relative overflow-hidden rounded-xl" onClick={() => track("Destination Click", { type: "destination", name: d.name, slug: slugify(d.name) })}>
+              <button type="button" key={d.name} className="group relative overflow-hidden rounded-xl" onClick={() => track("Destination Click", { type: "destination", name: d.name, slug: slugify(d.name) })}>
                 <SafeImage src={d.image} alt={d.name} className="h-40 md:h-56 w-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" />
                 <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors" />
                 <div className="absolute inset-x-0 bottom-0 p-3 md:p-4 text-white">
                   <p className="text-sm md:text-base font-semibold drop-shadow">{d.name}</p>
                 </div>
-              </Link>
+              </button>
             ))}
           </div>
         </div>
@@ -145,7 +145,6 @@ function DealCard({ deal, section = "deals" }: { deal: { title: string; desc: st
 
   const openDeal = () => {
     track("Deal Click", { type: "deal", id, title: deal.title, price: priceNumber, nights: deal.nights, section });
-    navigate(`/deals?deal=${encodeURIComponent(id)}`);
   };
 
   return (
