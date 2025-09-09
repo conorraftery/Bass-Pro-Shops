@@ -127,7 +127,7 @@ const deals = [
     price: "$749",
     badge: "Best Seller",
     image:
-      "https://images.unsplash.com/photo-1510743603667-89c3d6f8b2c0?q=80&w=2190&auto=format&fit=crop",
+      "https://images.pexels.com/photos/3601424/pexels-photo-3601424.jpeg?auto=compress&cs=tinysrgb&w=2400",
   },
   {
     title: "Alaska Glacier Adventure",
@@ -136,7 +136,7 @@ const deals = [
     price: "$699",
     badge: "Kids Sail Free",
     image:
-      "https://images.unsplash.com/photo-1513941452679-7b1cd71a52eb?q=80&w=2574&auto=format&fit=crop",
+      "https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg?auto=compress&cs=tinysrgb&w=2400",
   },
   {
     title: "Greek Isles Discovery",
@@ -153,17 +153,17 @@ const destinations = [
   {
     name: "Caribbean",
     image:
-      "https://images.unsplash.com/photo-1490496160150-d6594fc1cabe?q=80&w=2574&auto=format&fit=crop",
+      "https://images.pexels.com/photos/457882/pexels-photo-457882.jpeg?auto=compress&cs=tinysrgb&w=2400",
   },
   {
     name: "Alaska",
     image:
-      "https://images.unsplash.com/photo-1508265557953-71b13cb4856f?q=80&w=2832&auto=format&fit=crop",
+      "https://images.pexels.com/photos/396406/pexels-photo-396406.jpeg?auto=compress&cs=tinysrgb&w=2400",
   },
   {
     name: "Mediterranean",
     image:
-      "https://images.unsplash.com/photo-1526804507-25e8e2ee632e?q=80&w=2832&auto=format&fit=crop",
+      "https://images.pexels.com/photos/161815/santorini-oia-greece-water-161815.jpeg?auto=compress&cs=tinysrgb&w=2400",
   },
   {
     name: "Hawaii",
@@ -183,12 +183,12 @@ const destinations = [
   {
     name: "Greek Isles",
     image:
-      "https://images.unsplash.com/photo-1529678407585-35f2cb232c54?q=80&w=2574&auto=format&fit=crop",
+      "https://images.pexels.com/photos/240320/pexels-photo-240320.jpeg?auto=compress&cs=tinysrgb&w=2400",
   },
   {
     name: "Australia",
     image:
-      "https://images.unsplash.com/photo-1516146544193-1f3b17b48544?q=80&w=2832&auto=format&fit=crop",
+      "https://images.pexels.com/photos/2193300/pexels-photo-2193300.jpeg?auto=compress&cs=tinysrgb&w=2400",
   },
 ];
 
