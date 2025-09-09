@@ -131,7 +131,7 @@ export default function EventsOverlay() {
               identities.map((r) => (
                 <div key={r.id} className="rounded border p-2">
                   <button className="flex w-full items-center justify-between" onClick={() => setExpanded((e) => ({ ...e, [r.id]: !e[r.id] }))} aria-expanded={!!expanded[r.id]}>
-                    <div className="font-semibold text-left truncate">{r.name}</div>
+                    <div className="font-semibold text-left truncate">{r.payload?.isAnonymous ? `anonymousId: ${r.name}` : `userId: ${r.name}`}</div>
                     <div className="text-[10px] text-muted-foreground">{new Date(r.ts).toLocaleTimeString()}</div>
                   </button>
                   {expanded[r.id] ? (
@@ -153,7 +153,7 @@ export default function EventsOverlay() {
               tracks.map((r) => (
                 <div key={r.id} className="rounded border p-2">
                   <button className="flex w-full items-center justify-between" onClick={() => setExpanded((e) => ({ ...e, [r.id]: !e[r.id] }))} aria-expanded={!!expanded[r.id]}>
-                    <div className="font-semibold text-left truncate">{r.name}</div>
+                    <div className="font-semibold text-left truncate">{r.payload?.isAnonymous ? `anonymousId: ${r.name}` : `userId: ${r.name}`}</div>
                     <div className="text-[10px] text-muted-foreground">{new Date(r.ts).toLocaleTimeString()}</div>
                   </button>
                   {expanded[r.id] ? (
