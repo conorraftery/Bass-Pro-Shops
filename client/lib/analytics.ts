@@ -10,11 +10,15 @@ export function track(event: string, properties?: Record<string, any>) {
   } catch {}
 }
 
-export function identify(userId: string, traits?: Record<string, any>) {
+export function identify(userIdOrTraits: string | Record<string, any>, traits?: Record<string, any>) {
   try {
     const analytics = a();
     if (!analytics) return;
-    analytics.identify?.(userId, traits);
+    if (typeof userIdOrTraits === "string" || typeof userIdOrTraits === "number") {
+      analytics.identify?.(userIdOrTraits as any, traits);
+    } else {
+      analytics.identify?.(userIdOrTraits);
+    }
   } catch {}
 }
 
