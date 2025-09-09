@@ -59,7 +59,7 @@ export default function SubscribeDialog() {
       <DialogTrigger asChild>
         <Button variant="secondary">Subscribe</Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className="sm:max-w-lg z-[1100]">
         <form onSubmit={onSubmit}>
           <DialogHeader>
             <DialogTitle>Subscribe to VoyageCruise</DialogTitle>
