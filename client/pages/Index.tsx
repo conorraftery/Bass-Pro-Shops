@@ -41,21 +41,7 @@ export default function Index() {
         </div>
         <div className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-6">
           {deals.map((deal) => (
-            <article key={deal.title} className="group overflow-hidden rounded-xl border border-border bg-card shadow-sm" onClick={() => track("Deal Click", { title: deal.title, price: deal.price, nights: deal.nights })}>
-              <div className="relative">
-                <SafeImage src={deal.image} alt="" className="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                <div className="absolute bottom-2 left-2 rounded-md bg-white/90 px-2 py-1 text-xs font-semibold">{deal.badge}</div>
-              </div>
-              <div className="p-4">
-                <h3 className="text-lg font-semibold leading-snug">{deal.title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{deal.desc}</p>
-                <div className="mt-3 text-sm">
-                  <span className="font-semibold text-primary">From {deal.price}</span>
-                  <span className="text-muted-foreground"> • {deal.nights} nights</span>
-                </div>
-              </div>
-            </article>
+            <DealCard key={deal.title} deal={deal} />
           ))}
         </div>
       </section>
