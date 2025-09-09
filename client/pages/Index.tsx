@@ -107,6 +107,25 @@ function slugify(input: string) {
   return input.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 }
 
+function ForYou() {
+  const { destinations, loading, error } = useProfileDestinations();
+  if (!destinations || destinations.length === 0) return null;
+  const picks = matchDealsByDestinations(deals, destinations);
+  if (picks.length === 0) return null;
+  return (
+    <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+      <div className="mb-2 text-sm text-muted-foreground">For You</div>
+      <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Trips we think you’ll love</h2>
+      <p className="mt-1 text-sm text-muted-foreground">Based on your interests: {destinations.join(", ")}</p>
+      <div className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-6">
+        {picks.slice(0, 8).map((deal) => (
+          <DealCard key={deal.title} deal={deal} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function DealCard({ deal }: { deal: { title: string; desc: string; nights: number; price: string; badge: string; image: string } }) {
   const { addItem } = useCart();
   const priceNumber = parseFloat(deal.price.replace(/[^0-9.]/g, ""));
