@@ -108,8 +108,8 @@ function slugify(input: string) {
 }
 
 function ForYou() {
-  const { destinations, loading, error } = useProfileDestinations();
-  if (!destinations || destinations.length === 0) return null;
+  const { destinations, userId } = useProfileDestinations();
+  if (!userId || !destinations || destinations.length === 0) return null;
   const picks = matchDealsByDestinations(deals, destinations);
   if (picks.length === 0) return null;
   return (
