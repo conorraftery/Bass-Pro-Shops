@@ -185,8 +185,8 @@ export default function EventsOverlay() {
             ) : (
               Object.entries(latestTraits).map(([k, v]) => (
                 <div key={k} className="rounded border p-2">
-                  <button className="flex w-full items-center justify-between" onClick={() => setExpandedTrait((e) => ({ ...e, [k]: !e[k] }))} aria-expanded={!!expandedTrait[k]}>
-                    <div className={`font-semibold text-left ${expandedTrait[k] ? "" : "truncate"}`}>{k}</div>
+                  <button className="flex w-full items-start justify-between" onClick={() => setExpandedTrait((e) => ({ ...e, [k]: !e[k] }))} aria-expanded={!!expandedTrait[k]}>
+                    <div className={`font-semibold text-left ${expandedTrait[k] ? "whitespace-normal break-all" : "truncate"}`}>{k}</div>
                     <div className="text-[10px] text-muted-foreground">{typeof v}</div>
                   </button>
                   {expandedTrait[k] ? (
