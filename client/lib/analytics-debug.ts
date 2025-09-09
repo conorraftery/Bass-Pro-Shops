@@ -31,8 +31,16 @@ export function instrumentAnalytics() {
       if (origIdentify) {
         a.identify = function (...args: any[]) {
           try {
-            const [userId, traits] = args as [string, any];
-            dispatch({ kind: "identify", userId: String(userId), traits, isAnonymous: false });
+            let userId: string | undefined;
+            let traits: any;
+            if (typeof args[0] === "string" || typeof args[0] === "number") {
+              userId = String(args[0]);
+              traits = args[1];
+            } else {
+              traits = args[0];
+            }
+            const isAnonymous = !userId;
+            dispatch({ kind: "identify", userId: userId || "anonymous", traits, isAnonymous });
           } catch {}
           return origIdentify(...args);
         };
