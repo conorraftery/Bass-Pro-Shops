@@ -70,13 +70,19 @@ export function Header() {
             </Button>
           </div>
 
-          <button
-            className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-foreground"
-            aria-label="Toggle menu"
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          <div className="md:hidden flex items-center gap-2">
+            <Link to="/cart" className="relative inline-flex h-10 w-10 items-center justify-center rounded-md border" onClick={() => track("Nav Click", { label: "Cart", path: "/cart", position: "mobile" })}>
+              <ShoppingCart className="h-5 w-5" />
+              <CartCountBadge />
+            </Link>
+            <button
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-foreground"
+              aria-label="Toggle menu"
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile menu */}
