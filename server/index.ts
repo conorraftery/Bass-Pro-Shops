@@ -19,5 +19,8 @@ export function createServer() {
 
   app.get("/api/demo", handleDemo);
 
+  // Segment profile API proxy
+  app.get("/api/segment/profile", (await import("./routes/segment-profile")).getSegmentProfile);
+
   return app;
 }
