@@ -25,6 +25,16 @@ export function useProfileDestinations() {
 
   useEffect(() => {
     let active = true;
+
+    // Seed from localStorage immediately for instant personalization
+    try {
+      const saved = localStorage.getItem("voyage_newsletter_prefs_v1");
+      if (saved) {
+        const { selected } = JSON.parse(saved) as { selected?: string[] };
+        if (Array.isArray(selected) && selected.length && active) setData(selected);
+      }
+    } catch {}
+
     async function run() {
       if (!userId) return;
       setLoading(true);
