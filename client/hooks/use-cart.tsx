@@ -48,7 +48,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       const next = existing
         ? prev.map((p) => (p.id === item.id ? { ...p, quantity: p.quantity + quantity } : p))
         : [...prev, { ...item, quantity } as CartItem];
-      track("Cart Added", { id: item.id, title: item.title, price: item.price, quantity });
+      track("Item Added to Car", { id: item.id, title: item.title, price: item.price, quantity });
       return next;
     });
   };

@@ -141,7 +141,6 @@ function DealCard({ deal, section = "deals" }: { deal: { title: string; desc: st
   const id = slugify(deal.title);
   const addToCart = () => {
     addItem({ id, title: deal.title, price: priceNumber, nights: deal.nights, image: deal.image });
-    track("Add To Cart", { type: "deal", id, title: deal.title, price: priceNumber, nights: deal.nights, section });
   };
 
   const openDeal = () => {
