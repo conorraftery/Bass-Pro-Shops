@@ -1,4 +1,5 @@
 import SearchBar from "@/components/common/SearchBar";
+import SafeImage from "@/components/common/SafeImage";
 
 export default function Index() {
   return (
@@ -6,10 +7,12 @@ export default function Index() {
       {/* Hero */}
       <section className="relative">
         <div className="absolute inset-0">
-          <img
-            src="https://images.unsplash.com/photo-1518684079-3c830dcef090?q=80&w=2940&auto=format&fit=crop"
+          <SafeImage
+            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2940&auto=format&fit=crop"
             alt="Tropical island and cruise ship"
             className="h-[75vh] w-full object-cover"
+            loading="eager"
+            decoding="async"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-black/50" />
         </div>
@@ -39,7 +42,7 @@ export default function Index() {
           {deals.map((deal) => (
             <article key={deal.title} className="group overflow-hidden rounded-xl border border-border bg-card shadow-sm">
               <div className="relative">
-                <img src={deal.image} alt="" className="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <SafeImage src={deal.image} alt="" className="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                 <div className="absolute bottom-2 left-2 rounded-md bg-white/90 px-2 py-1 text-xs font-semibold">{deal.badge}</div>
               </div>
@@ -63,7 +66,7 @@ export default function Index() {
           <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             {destinations.map((d) => (
               <a href="/destinations" key={d.name} className="group relative overflow-hidden rounded-xl">
-                <img src={d.image} alt={d.name} className="h-40 md:h-56 w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <SafeImage src={d.image} alt={d.name} className="h-40 md:h-56 w-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" />
                 <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors" />
                 <div className="absolute inset-x-0 bottom-0 p-3 md:p-4 text-white">
                   <p className="text-sm md:text-base font-semibold drop-shadow">{d.name}</p>
@@ -90,7 +93,7 @@ export default function Index() {
       {/* CTA banner */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 -z-10">
-          <img src="https://images.unsplash.com/photo-1510151415696-4c2f0be9d8bf?q=80&w=2940&auto=format&fit=crop" alt="Ocean sunset" className="h-full w-full object-cover" />
+          <SafeImage src="https://images.unsplash.com/photo-1510151415696-4c2f0be9d8bf?q=80&w=2940&auto=format&fit=crop" alt="Ocean sunset" className="h-full w-full object-cover" loading="eager" decoding="async" />
           <div className="absolute inset-0 bg-primary/80 mix-blend-multiply" />
         </div>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 text-primary-foreground">
