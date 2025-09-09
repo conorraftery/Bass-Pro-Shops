@@ -1,17 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 
 function getUserId(): string | null {
-  try {
-    // Prefer analytics user id if available
-    // @ts-ignore
-    const id = window.analytics?.user?.()?.id?.();
-    if (id) return String(id);
-  } catch {}
+  // Only honor explicit email captured via our subscribe flow
   try {
     const saved = localStorage.getItem("voyage_newsletter_prefs_v1");
     if (saved) {
-      const { email } = JSON.parse(saved);
-      if (email) return email as string;
+      const { email } = JSON.parse(saved) as { email?: string };
+      if (email && String(email).trim()) return String(email).trim();
     }
   } catch {}
   return null;
@@ -30,8 +25,8 @@ export function useProfileDestinations() {
     try {
       const saved = localStorage.getItem("voyage_newsletter_prefs_v1");
       if (saved) {
-        const { selected } = JSON.parse(saved) as { selected?: string[] };
-        if (Array.isArray(selected) && selected.length && active) setData(selected);
+        const { email, selected } = JSON.parse(saved) as { email?: string; selected?: string[] };
+        if (email && Array.isArray(selected) && selected.length && active) setData(selected);
       }
     } catch {}
 
