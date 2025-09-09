@@ -1,0 +1,61 @@
+declare global { interface Window { analytics: any; __voyageAnalyticsPatched?: boolean } }
+
+export type VoyageEvent =
+  | { kind: "track"; event: string; properties?: Record<string, any> | undefined }
+  | { kind: "identify"; userId: string; traits?: Record<string, any> | undefined };
+
+function dispatch(evt: VoyageEvent) {
+  try {
+    window.dispatchEvent(new CustomEvent("voyage:analytics", { detail: { ...evt, ts: Date.now() } }));
+  } catch {}
+}
+
+export function instrumentAnalytics() {
+  if (typeof window === "undefined") return;
+  const a = window.analytics;
+  if (!a || window.__voyageAnalyticsPatched) return;
+  try {
+    const origTrack = a.track?.bind(a);
+    const origIdentify = a.identify?.bind(a);
+    if (origTrack) {
+      a.track = function (...args: any[]) {
+        try {
+          const [event, props] = args as [string, any];
+          dispatch({ kind: "track", event, properties: props });
+        } catch {}
+        return origTrack(...args);
+      };
+    }
+    if (origIdentify) {
+      a.identify = function (...args: any[]) {
+        try {
+          const [userId, traits] = args as [string, any];
+          dispatch({ kind: "identify", userId: String(userId), traits });
+        } catch {}
+        return origIdentify(...args);
+      };
+    }
+    window.__voyageAnalyticsPatched = true;
+  } catch {}
+}
+
+export function shouldEnableOverlay() {
+  try {
+    const url = new URL(window.location.href);
+    const q = url.searchParams.get("debug");
+    const fromQuery = q === "events";
+    const fromSession = sessionStorage.getItem("voyage_debug_events") === "1";
+    return fromQuery || fromSession;
+  } catch {
+    return false;
+  }
+}
+
+export function toggleOverlaySession(enable?: boolean) {
+  const current = shouldEnableOverlay();
+  const next = enable ?? !current;
+  try {
+    sessionStorage.setItem("voyage_debug_events", next ? "1" : "0");
+  } catch {}
+  return next;
+}
