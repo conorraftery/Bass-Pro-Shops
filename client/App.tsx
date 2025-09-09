@@ -12,6 +12,7 @@ import Placeholder from "./pages/Placeholder";
 import Layout from "./components/layout/Layout";
 import Cart from "./pages/Cart";
 import { CartProvider } from "./hooks/use-cart";
+import EventsOverlay from "./components/dev/EventsOverlay";
 
 const queryClient = new QueryClient();
 
