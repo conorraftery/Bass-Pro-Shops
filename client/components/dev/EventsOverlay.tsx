@@ -73,8 +73,13 @@ export default function EventsOverlay() {
     try {
       const a: any = (window as any).analytics;
       const user = a?.user?.();
-      const firstId = user?.id?.() || user?.anonymousId?.();
-      const traits = user?.traits?.();
+      const id = user?.id?.();
+      const anon = user?.anonymousId?.();
+      const sid = (() => { try { return sessionStorage.getItem("voyage_session_id"); } catch { return null; } })();
+      const last = (() => { try { return sessionStorage.getItem("voyage_last_subscribed_session"); } catch { return null; } })();
+      const subscribedThisLoad = !!sid && last === sid;
+      const firstId = subscribedThisLoad ? (id || anon) : (anon || null);
+      const traits = subscribedThisLoad ? user?.traits?.() : undefined;
       if (firstId) {
         const ts = Date.now();
         setRows((prev) => [
