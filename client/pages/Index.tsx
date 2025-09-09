@@ -1,4 +1,5 @@
 import SearchBar from "@/components/common/SearchBar";
+import { track } from "@/lib/analytics";
 import SafeImage from "@/components/common/SafeImage";
 
 export default function Index() {
@@ -36,11 +37,11 @@ export default function Index() {
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="flex items-end justify-between">
           <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Top Cruise Deals</h2>
-          <a href="/deals" className="text-sm font-medium text-primary hover:underline">View all deals</a>
+          <a href="/deals" className="text-sm font-medium text-primary hover:underline" onClick={() => track("CTA", { label: "View all deals", location: "deals_section_header" })}>View all deals</a>
         </div>
         <div className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-6">
           {deals.map((deal) => (
-            <article key={deal.title} className="group overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+            <article key={deal.title} className="group overflow-hidden rounded-xl border border-border bg-card shadow-sm" onClick={() => track("Deal Click", { title: deal.title, price: deal.price, nights: deal.nights })}>
               <div className="relative">
                 <SafeImage src={deal.image} alt="" className="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
@@ -65,7 +66,7 @@ export default function Index() {
           <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Sail To Iconic Destinations</h2>
           <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             {destinations.map((d) => (
-              <a href="/destinations" key={d.name} className="group relative overflow-hidden rounded-xl">
+              <a href="/destinations" key={d.name} className="group relative overflow-hidden rounded-xl" onClick={() => track("Destination Click", { name: d.name })}>
                 <SafeImage src={d.image} alt={d.name} className="h-40 md:h-56 w-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" />
                 <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors" />
                 <div className="absolute inset-x-0 bottom-0 p-3 md:p-4 text-white">
@@ -101,7 +102,7 @@ export default function Index() {
             <h3 className="text-2xl md:text-3xl font-bold">Ready to Sail?</h3>
             <p className="mt-2 text-white/90">Lock in limited-time offers and explore our most popular sailings. Sunshine and savings await.</p>
             <div className="mt-5">
-              <a href="/deals" className="inline-flex items-center rounded-md bg-white px-5 py-3 text-sm font-semibold text-primary shadow-sm hover:bg-white/90">See Cruise Deals</a>
+              <a href="/deals" className="inline-flex items-center rounded-md bg-white px-5 py-3 text-sm font-semibold text-primary shadow-sm hover:bg-white/90" onClick={() => track("CTA", { label: "See Cruise Deals", location: "cta_banner" })}>See Cruise Deals</a>
             </div>
           </div>
         </div>
