@@ -40,19 +40,25 @@ export function instrumentAnalytics() {
       window.__voyageAnalyticsPatched = true;
     }
 
-    // Emit initial anonymous identity once
+    // Emit initial anonymous identity once; also hook analytics.ready
     const anyWin = window as any;
-    if (!anyWin.__voyageInitialIdentityEmitted) {
+    const emit = () => {
       const user = a.user?.();
       const id = user?.id?.();
       const anon = user?.anonymousId?.();
       const traits = user?.traits?.();
       const userId = id || anon || "anonymous";
-      if (userId) {
+      if (userId && !anyWin.__voyageInitialIdentityEmitted) {
         dispatch({ kind: "identify", userId: String(userId), traits });
         anyWin.__voyageInitialIdentityEmitted = true;
       }
+    };
+
+    if (!anyWin.__voyageReadyIdentityRegistered && typeof a.ready === "function") {
+      try { a.ready(() => emit()); anyWin.__voyageReadyIdentityRegistered = true; } catch {}
     }
+
+    emit();
   } catch {}
 }
 
