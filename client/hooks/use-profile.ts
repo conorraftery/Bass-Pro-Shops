@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 
 function getUserId(): string | null {
-  // Only honor explicit email captured via our subscribe flow
+  // Require a subscribe action in this tab (session) before enabling personalization
   try {
+    const sessionOk = sessionStorage.getItem("voyage_subscribed_session") === "1";
+    if (!sessionOk) return null;
     const saved = localStorage.getItem("voyage_newsletter_prefs_v1");
     if (saved) {
       const { email } = JSON.parse(saved) as { email?: string };
@@ -23,8 +25,9 @@ export function useProfileDestinations() {
 
     // Seed from localStorage immediately for instant personalization
     try {
+      const sessionOk = sessionStorage.getItem("voyage_subscribed_session") === "1";
       const saved = localStorage.getItem("voyage_newsletter_prefs_v1");
-      if (saved) {
+      if (sessionOk && saved) {
         const { email, selected } = JSON.parse(saved) as { email?: string; selected?: string[] };
         if (email && Array.isArray(selected) && selected.length && active) setData(selected);
       }
