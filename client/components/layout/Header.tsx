@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
+import { track } from "@/lib/analytics";
 import { Button } from "@/components/ui/button";
 
 const navItems = [
@@ -31,6 +32,7 @@ export function Header() {
               <NavLink
                 key={item.to}
                 to={item.to}
+                onClick={() => track("Nav Click", { label: item.label, path: item.to, position: "header" })}
                 className={({ isActive }) =>
                   cn(
                     "text-sm font-medium text-foreground/80 hover:text-foreground transition-colors",
@@ -45,10 +47,10 @@ export function Header() {
 
           <div className="hidden md:flex items-center gap-3">
             <Button variant="ghost" asChild>
-              <Link to="/explore">Sign in</Link>
+              <Link to="/explore" onClick={() => track("CTA", { label: "Sign in", location: "header" })}>Sign in</Link>
             </Button>
             <Button asChild>
-              <Link to="/deals">Find a Cruise</Link>
+              <Link to="/deals" onClick={() => track("CTA", { label: "Find a Cruise", location: "header" })}>Find a Cruise</Link>
             </Button>
           </div>
 
@@ -69,7 +71,7 @@ export function Header() {
                 <NavLink
                   key={item.to}
                   to={item.to}
-                  onClick={() => setOpen(false)}
+                  onClick={() => { track("Nav Click", { label: item.label, path: item.to, position: "mobile" }); setOpen(false); }}
                   className={({ isActive }) =>
                     cn(
                       "block rounded-md px-3 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground",
@@ -82,10 +84,10 @@ export function Header() {
               ))}
               <div className="mt-2 grid grid-cols-2 gap-2">
                 <Button variant="ghost" asChild>
-                  <Link to="/explore" onClick={() => setOpen(false)}>Sign in</Link>
+                  <Link to="/explore" onClick={() => { track("CTA", { label: "Sign in", location: "mobile" }); setOpen(false); }}>Sign in</Link>
                 </Button>
                 <Button asChild>
-                  <Link to="/deals" onClick={() => setOpen(false)}>Find a Cruise</Link>
+                  <Link to="/deals" onClick={() => { track("CTA", { label: "Find a Cruise", location: "mobile" }); setOpen(false); }}>Find a Cruise</Link>
                 </Button>
               </div>
             </nav>
