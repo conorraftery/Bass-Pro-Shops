@@ -4,6 +4,7 @@ import SafeImage from "@/components/common/SafeImage";
 
 import { useCart } from "@/hooks/use-cart";
 import { useProfileDestinations, matchDealsByDestinations } from "@/hooks/use-profile";
+import { useNavigate } from "react-router-dom";
 
 export default function Index() {
   return (
@@ -47,7 +48,7 @@ export default function Index() {
         </div>
         <div className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-6">
           {deals.map((deal) => (
-            <DealCard key={deal.title} deal={deal} />
+            <DealCard key={deal.title} deal={deal} section="deals" />
           ))}
         </div>
       </section>
@@ -58,7 +59,7 @@ export default function Index() {
           <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Sail To Iconic Destinations</h2>
           <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             {destinations.map((d) => (
-              <a href="/destinations" key={d.name} className="group relative overflow-hidden rounded-xl" onClick={() => track("Destination Click", { name: d.name })}>
+              <a href={`/destinations?name=${encodeURIComponent(d.name)}`} key={d.name} className="group relative overflow-hidden rounded-xl" onClick={() => track("Destination Click", { type: "destination", name: d.name, slug: slugify(d.name) })}>
                 <SafeImage src={d.image} alt={d.name} className="h-40 md:h-56 w-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" />
                 <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors" />
                 <div className="absolute inset-x-0 bottom-0 p-3 md:p-4 text-white">
@@ -74,7 +75,14 @@ export default function Index() {
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="grid md:grid-cols-3 gap-6">
           {perks.map((p) => (
-            <div key={p.title} className="rounded-xl border border-border bg-card p-6 shadow-sm">
+            <div
+              key={p.title}
+              role="button"
+              tabIndex={0}
+              onClick={() => track("Info Card Click", { type: "perk", title: p.title, kicker: p.kicker })}
+              onKeyDown={(e) => { if (e.key === "Enter") track("Info Card Click", { type: "perk", title: p.title, kicker: p.kicker }); }}
+              className="cursor-pointer rounded-xl border border-border bg-card p-6 shadow-sm hover:shadow-md transition-shadow"
+            >
               <p className="text-sm font-semibold text-primary">{p.kicker}</p>
               <h3 className="mt-2 text-xl font-semibold">{p.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{p.desc}</p>
@@ -119,24 +127,30 @@ function ForYou() {
       <p className="mt-1 text-sm text-muted-foreground">Based on your interests: {destinations.join(", ")}</p>
       <div className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-6">
         {picks.slice(0, 8).map((deal) => (
-          <DealCard key={deal.title} deal={deal} />
+          <DealCard key={deal.title} deal={deal} section="for_you" />
         ))}
       </div>
     </section>
   );
 }
 
-function DealCard({ deal }: { deal: { title: string; desc: string; nights: number; price: string; badge: string; image: string } }) {
+function DealCard({ deal, section = "deals" }: { deal: { title: string; desc: string; nights: number; price: string; badge: string; image: string }; section?: "deals" | "for_you" }) {
   const { addItem } = useCart();
+  const navigate = useNavigate();
   const priceNumber = parseFloat(deal.price.replace(/[^0-9.]/g, ""));
   const id = slugify(deal.title);
   const addToCart = () => {
     addItem({ id, title: deal.title, price: priceNumber, nights: deal.nights, image: deal.image });
-    track("Add To Cart", { id, title: deal.title, price: priceNumber, nights: deal.nights });
+    track("Add To Cart", { type: "deal", id, title: deal.title, price: priceNumber, nights: deal.nights, section });
+  };
+
+  const openDeal = () => {
+    track("Card Click", { type: "deal", id, title: deal.title, price: priceNumber, nights: deal.nights, section });
+    navigate(`/deals?deal=${encodeURIComponent(id)}`);
   };
 
   return (
-    <article className="group overflow-hidden rounded-xl border border-border bg-card shadow-sm" onClick={() => track("Deal Click", { title: deal.title, price: deal.price, nights: deal.nights })}>
+    <article className="group overflow-hidden rounded-xl border border-border bg-card shadow-sm cursor-pointer" onClick={openDeal} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter") openDeal(); }}>
       <div className="relative">
         <SafeImage src={deal.image} alt="" className="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
