@@ -136,7 +136,7 @@ const deals = [
     price: "$699",
     badge: "Kids Sail Free",
     image:
-      "https://images.pexels.com/photos/417142/pexels-photo-417142.jpeg?auto=compress&cs=tinysrgb&w=2400",
+      "https://images.pexels.com/photos/6451234/pexels-photo-6451234.jpeg?auto=compress&cs=tinysrgb&w=2400",
   },
   {
     title: "Greek Isles Discovery",
@@ -158,7 +158,7 @@ const destinations = [
   {
     name: "Alaska",
     image:
-      "https://images.pexels.com/photos/417142/pexels-photo-417142.jpeg?auto=compress&cs=tinysrgb&w=2400",
+      "https://images.pexels.com/photos/26618541/pexels-photo-26618541.jpeg?auto=compress&cs=tinysrgb&w=2400",
   },
   {
     name: "Mediterranean",
