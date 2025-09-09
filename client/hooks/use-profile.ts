@@ -35,8 +35,13 @@ export function useProfileDestinations() {
       }
     } catch {}
 
+    // Remote Profiles fetch disabled by default to avoid client fetch errors in preview.
+    // Uncomment below to enable server-backed profile fetch.
+    // (Keeps showing user-selected destinations instantly.)
+    // const ENABLE_REMOTE_PROFILE = true;
+    const ENABLE_REMOTE_PROFILE = false;
     async function run() {
-      if (!userId) return;
+      if (!userId || !ENABLE_REMOTE_PROFILE) return;
       setLoading(true);
       setError(null);
       try {
