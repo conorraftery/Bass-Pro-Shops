@@ -36,6 +36,9 @@ export default function Index() {
         </div>
       </section>
 
+      {/* Personalized For You */}
+      <ForYou />
+
       {/* Deals */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="flex items-end justify-between">
