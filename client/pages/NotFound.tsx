@@ -1,9 +1,9 @@
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
-import { useLocation, Link } from "react-router-dom";
+import { useLocation as useRRLocation, Link } from "react-router-dom";
 
 const NotFound = () => {
-  const location = useLocation();
+  const location = useRRLocation();
 
   useEffect(() => {
     console.error(
