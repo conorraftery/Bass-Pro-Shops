@@ -13,29 +13,46 @@ function dispatch(evt: VoyageEvent) {
 export function instrumentAnalytics() {
   if (typeof window === "undefined") return;
   const a = window.analytics;
-  if (!a || window.__voyageAnalyticsPatched) return;
+  if (!a) return;
   try {
-    const origTrack = a.track?.bind(a);
-    const origIdentify = a.identify?.bind(a);
-    if (origTrack) {
-      a.track = function (...args: any[]) {
-        try {
-          const [event, props] = args as [string, any];
-          dispatch({ kind: "track", event, properties: props });
-        } catch {}
-        return origTrack(...args);
-      };
+    // Patch once
+    if (!window.__voyageAnalyticsPatched) {
+      const origTrack = a.track?.bind(a);
+      const origIdentify = a.identify?.bind(a);
+      if (origTrack) {
+        a.track = function (...args: any[]) {
+          try {
+            const [event, props] = args as [string, any];
+            dispatch({ kind: "track", event, properties: props });
+          } catch {}
+          return origTrack(...args);
+        };
+      }
+      if (origIdentify) {
+        a.identify = function (...args: any[]) {
+          try {
+            const [userId, traits] = args as [string, any];
+            dispatch({ kind: "identify", userId: String(userId), traits });
+          } catch {}
+          return origIdentify(...args);
+        };
+      }
+      window.__voyageAnalyticsPatched = true;
     }
-    if (origIdentify) {
-      a.identify = function (...args: any[]) {
-        try {
-          const [userId, traits] = args as [string, any];
-          dispatch({ kind: "identify", userId: String(userId), traits });
-        } catch {}
-        return origIdentify(...args);
-      };
+
+    // Emit initial anonymous identity once
+    const anyWin = window as any;
+    if (!anyWin.__voyageInitialIdentityEmitted) {
+      const user = a.user?.();
+      const id = user?.id?.();
+      const anon = user?.anonymousId?.();
+      const traits = user?.traits?.();
+      const userId = id || anon || "anonymous";
+      if (userId) {
+        dispatch({ kind: "identify", userId: String(userId), traits });
+        anyWin.__voyageInitialIdentityEmitted = true;
+      }
     }
-    window.__voyageAnalyticsPatched = true;
   } catch {}
 }
 
