@@ -2,6 +2,8 @@ import SearchBar from "@/components/common/SearchBar";
 import { track } from "@/lib/analytics";
 import SafeImage from "@/components/common/SafeImage";
 
+import { useCart } from "@/hooks/use-cart";
+
 export default function Index() {
   return (
     <div>
@@ -94,6 +96,43 @@ export default function Index() {
         </div>
       </section>
     </div>
+  );
+}
+
+function slugify(input: string) {
+  return input.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
+
+function DealCard({ deal }: { deal: { title: string; desc: string; nights: number; price: string; badge: string; image: string } }) {
+  const { addItem } = useCart();
+  const priceNumber = parseFloat(deal.price.replace(/[^0-9.]/g, ""));
+  const id = slugify(deal.title);
+  const addToCart = () => {
+    addItem({ id, title: deal.title, price: priceNumber, nights: deal.nights, image: deal.image });
+    track("Add To Cart", { id, title: deal.title, price: priceNumber, nights: deal.nights });
+  };
+
+  return (
+    <article className="group overflow-hidden rounded-xl border border-border bg-card shadow-sm" onClick={() => track("Deal Click", { title: deal.title, price: deal.price, nights: deal.nights })}>
+      <div className="relative">
+        <SafeImage src={deal.image} alt="" className="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+        <div className="absolute bottom-2 left-2 rounded-md bg-white/90 px-2 py-1 text-xs font-semibold">{deal.badge}</div>
+      </div>
+      <div className="p-4">
+        <h3 className="text-lg font-semibold leading-snug">{deal.title}</h3>
+        <p className="mt-1 text-sm text-muted-foreground">{deal.desc}</p>
+        <div className="mt-3 flex items-center justify-between text-sm">
+          <div>
+            <span className="font-semibold text-primary">From {deal.price}</span>
+            <span className="text-muted-foreground"> • {deal.nights} nights</span>
+          </div>
+          <button onClick={(e) => { e.stopPropagation(); addToCart(); }} className="inline-flex items-center rounded-md bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </article>
   );
 }
 
