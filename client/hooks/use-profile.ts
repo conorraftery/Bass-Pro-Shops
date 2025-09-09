@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 
 function getUserId(): string | null {
-  // Require a subscribe action in this tab (session) before enabling personalization
+  // Show only if user subscribed in THIS page load (per-load session id)
   try {
-    const sessionOk = sessionStorage.getItem("voyage_subscribed_session") === "1";
-    if (!sessionOk) return null;
+    const sid = sessionStorage.getItem("voyage_session_id");
+    const last = sessionStorage.getItem("voyage_last_subscribed_session");
+    if (!sid || last !== sid) return null;
     const saved = localStorage.getItem("voyage_newsletter_prefs_v1");
     if (saved) {
       const { email } = JSON.parse(saved) as { email?: string };
@@ -18,7 +19,16 @@ export function useProfileDestinations() {
   const [data, setData] = useState<string[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [userId, setUserId] = useState<string | null>(getUserId());
+  const [userId, setUserId] = useState<string | null>(null);
+
+  // Create a fresh per-load session id on mount
+  useEffect(() => {
+    try {
+      const sid = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      sessionStorage.setItem("voyage_session_id", sid);
+    } catch {}
+    setUserId(getUserId());
+  }, []);
 
   // React to subscribe events/storage changes to update userId immediately
   useEffect(() => {
@@ -36,9 +46,10 @@ export function useProfileDestinations() {
 
     // Seed from localStorage immediately for instant personalization
     try {
-      const sessionOk = sessionStorage.getItem("voyage_subscribed_session") === "1";
+      const sid = sessionStorage.getItem("voyage_session_id");
+      const last = sessionStorage.getItem("voyage_last_subscribed_session");
       const saved = localStorage.getItem("voyage_newsletter_prefs_v1");
-      if (sessionOk && saved) {
+      if (sid && last === sid && saved) {
         const { email, selected } = JSON.parse(saved) as { email?: string; selected?: string[] };
         if (email && Array.isArray(selected) && selected.length && active) setData(selected);
       }
